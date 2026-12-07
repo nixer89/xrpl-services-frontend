@@ -79,6 +79,15 @@ body .snackbar-failed {
     margin: 5px;
 }
 
+/* header row of the page-level wrapper cards (logout button, account info, network selector):
+   the wrapper card has no padding on bigger screens, so keep these elements off the card edges
+   (on phones all cards already get padding, see the max-width:599px block below) */
+@media (min-width:600px) {
+    .mat-mdc-card.margin-5 > .page-header {
+        padding: 12px 12px 0;
+    }
+}
+
 .changed {
     transition: color 0s ease-in, text-shadow 0s ease-in, background-color 1.1s linear 0s;
     text-shadow: #bbb 2px 2px 2px;

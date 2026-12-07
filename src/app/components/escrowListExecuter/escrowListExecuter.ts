@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnDestroy, ViewChild, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit, Input, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
 import { Observable, Subscription } from 'rxjs';
 import { GenericBackendPostRequest, TransactionValidation, XrplAccountChanged } from '../../utils/types';
 import { XRPLWebsocket } from '../../services/xrplWebSocket';
