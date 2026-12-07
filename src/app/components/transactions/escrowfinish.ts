@@ -130,7 +130,9 @@ export class EscrowFinishComponent implements OnInit, OnDestroy {
     if(this.showPassword && this.validCondition) {
       let fulfillment_bytes:Buffer = Buffer.from(this.passwordInput.trim(), 'utf-8');
 
-      import('five-bells-condition').then( cryptoCondition => {
+      import('five-bells-condition').then( conditionModule => {
+        //five-bells-condition is a CommonJS/UMD bundle -> esbuild only exposes its exports via "default"
+        const cryptoCondition:any = (conditionModule as any).default || conditionModule;
         let myFulfillment = new cryptoCondition.PreimageSha256();
 
         myFulfillment.setPreimage(fulfillment_bytes);

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnDestroy, ViewChild, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit, Input, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
 import { Observable, Subscription } from 'rxjs';
 import { GenericBackendPostRequest, TransactionValidation, XrplAccountChanged } from '../../utils/types';
 import { XRPLWebsocket } from '../../services/xrplWebSocket';
@@ -9,7 +9,6 @@ import { GenericPayloadQRDialog } from '../genericPayloadQRDialog';
 import { XummSignDialogComponent } from '../xummSignRequestDialog';
 import { isValidXRPAddress } from "../../utils/utils";
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatExpansionPanel } from "@angular/material/expansion";
 
 @Component({
     selector: "escrowListExecuter",
