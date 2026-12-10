@@ -1,6 +1,6 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { FlexLayoutModule } from 'ngx-flexible-layout';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppRoutes } from './app.routes';
@@ -87,6 +87,9 @@ import { AppService } from './services/app.service';
 import { XummService } from './services/xumm.service';
 import { UtilService } from './services/util.service';
 import { XRPLWebsocket } from './services/xrplWebSocket';
+import { TurnstileService } from './services/turnstile.service';
+import { SessionService } from './services/session.service';
+import { SessionInterceptor } from './services/session.interceptor';
 
 //special
 import { DeviceDetectorService } from 'ngx-device-detector';
@@ -173,6 +176,9 @@ import { HighlightSearchPipe } from './utils/searchHighlight';
         XRPLWebsocket,
         DeviceDetectorService,
         MatMomentDateModule,
+        TurnstileService,
+        SessionService,
+        { provide: HTTP_INTERCEPTORS, useClass: SessionInterceptor, multi: true },
         provideHttpClient(withXhr(), withInterceptorsFromDi())
     ] })
 export class AppModule { }
