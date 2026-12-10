@@ -3,7 +3,10 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  // Cloudflare Turnstile site key (public). This is Cloudflare's published test key which always passes:
+  // https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+  turnstileSiteKey: '1x00000000000000000000AA'
 };
 
 /*
