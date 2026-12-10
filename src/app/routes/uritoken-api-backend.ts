@@ -26,7 +26,8 @@ export class NftApiBackend {
       custom_meta: {
         instruction: "You are about to pay for the Xahau  Services NFT API.\nPlease make sure to set the correct XAH amount for your choosen Tier/Rate Limit!",
         blob: {
-          purpose: "payment for NFT API"
+          purpose: "payment for NFT API",
+          noFixedPrice: true
         }
       }
     }
